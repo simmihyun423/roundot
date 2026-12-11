@@ -403,18 +403,6 @@ h5 {
      object-fit: cover;
   border-radius: 30px;
 }
-.project-item .project-video video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-  border-radius: 30px;
-  transition: scale 0.3s ease;
-}
-.project-item:hover .project-img video {
-  scale: 1.03;
-}
 
 .project-title {
   margin: 20px 0 8px;

@@ -110,20 +110,5 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-// 썸네일 호버 영상: 마우스를 올릴 때만 불러와서 재생 (모바일에서는 불러오지 않음)
-document.addEventListener('DOMContentLoaded', function() {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    document.querySelectorAll('.project-item').forEach(function(item) {
-        const video = item.querySelector('.project-video video');
-        if (!video) return;
-        item.addEventListener('mouseenter', function() {
-            video.preload = 'auto';
-            const p = video.play();
-            if (p) p.catch(function() {});
-        });
-        item.addEventListener('mouseleave', function() {
-            video.pause();
-            video.currentTime = 0;
-        });
-    });
-});
+
+
