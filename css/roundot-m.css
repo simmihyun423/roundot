@@ -161,3 +161,10 @@
     display: none;
   }
 }
+
+/* 메인 화면 작업 목록: 웹은 3열 x 3줄(9개), 모바일은 2열이라 8개만 보여서 빈칸이 없게 */
+@media only screen and (max-width: 960px) {
+  .project-list.home-list .project-item:nth-of-type(n+9) {
+    display: none;
+  }
+}
