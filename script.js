@@ -110,5 +110,33 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-
-
+// 썸네일 GIF 불러오기
+// 페이지가 다 뜬 뒤, 화면에 보이거나 곧 보일 카드의 GIF부터 미리 받아둡니다.
+// 마우스가 없는 기기(휴대폰 등)에서는 GIF가 보이지 않으므로 받지 않습니다.
+(function () {
+    function load(img) {
+        if (img && img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src;
+    }
+    function start() {
+        var hoverable = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+        var items = document.querySelectorAll('.project-item');
+        if (!hoverable || !items.length) return;
+        var gifOf = function (item) { return item.querySelector('.project-video img[data-src]'); };
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { load(gifOf(e.target)); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '1000px 0px' });
+            items.forEach(function (item) { io.observe(item); });
+        } else {
+            items.forEach(function (item) { load(gifOf(item)); });
+        }
+        // 미리 받지 못한 카드는 마우스를 올리는 순간 받기
+        items.forEach(function (item) {
+            item.addEventListener('mouseenter', function () { load(gifOf(item)); });
+        });
+    }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+})();
