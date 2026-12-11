@@ -137,3 +137,13 @@
   overflow: visible;
   flex: none;
 }
+
+/* 여러 영상 중 세로 영상 하나만: 세로 비율 그대로 가운데 배치 (웹·모바일 공통) */
+.video-container.is-vertical-video {
+  padding-bottom: 0;
+  width: min(100%, calc(min(80vh, 900px) * var(--arn, 0.5625)));
+  height: auto;
+  aspect-ratio: var(--ar, 9 / 16);
+  margin-left: auto;
+  margin-right: auto;
+}
