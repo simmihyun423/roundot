@@ -105,3 +105,35 @@
 .button-text button:disabled:hover {
   color: inherit;
 }/*# sourceMappingURL=works.css.map */
+
+/* 세로 영상 (9:16, 3:4 등): 영상은 왼쪽에 세로 비율 그대로, 설명은 오른쪽 */
+.container-selected.is-vertical {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+.container-selected.is-vertical .video-selected {
+  flex: 0 0 auto;
+  width: auto;
+  background-color: transparent;
+}
+.container-selected.is-vertical .video-container {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  height: min(80vh, 900px);
+  aspect-ratio: var(--ar, 9 / 16);
+}
+.container-selected.is-vertical .work-desc {
+  flex: 1;
+  flex-direction: column;
+  padding-top: 0;
+}
+.container-selected.is-vertical .work-desc-title {
+  /* 제목이 두 줄로 잘리지 않게 */
+  display: block;
+  height: auto;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  flex: none;
+}

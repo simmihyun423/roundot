@@ -42,3 +42,22 @@
     display: none;
   }
 }/*# sourceMappingURL=works-m.css.map */
+
+/* 세로 영상: 모바일에서는 화면 너비에 맞춰 크게, 설명은 아래 */
+@media only screen and (max-width: 960px) {
+  .container-selected.is-vertical {
+    flex-direction: column;
+    gap: 0;
+  }
+  .container-selected.is-vertical .video-selected {
+    width: 100%;
+  }
+  .container-selected.is-vertical .video-container {
+    width: min(100%, calc(80vh * var(--arn, 0.5625)));
+    height: auto;
+    margin: 0 auto 20px;
+  }
+  .container-selected.is-vertical .work-desc {
+    padding-top: 20px;
+  }
+}
