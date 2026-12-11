@@ -69,6 +69,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 // works detail 페이지 네비게이션
+// AI WORKS와 WORKS는 각자 안에서만 이전/다음으로 이동합니다.
+// 새 작업을 올리면 TOTAL_WORKS를 늘리고, AI 작업이면 AI_WORKS에 번호를 추가하세요.
+const TOTAL_WORKS = 46;
+const AI_WORKS = [40, 41, 42, 43, 44, 45, 46];
+
 document.addEventListener('DOMContentLoaded', function() {
     const prevButton = document.getElementById('prev-button-text');
     const nextButton = document.getElementById('next-button-text');
@@ -76,35 +81,29 @@ document.addEventListener('DOMContentLoaded', function() {
     if (prevButton && nextButton) {
         // URL에서 현재 페이지 번호 추출
         const currentPageNumber = parseInt(window.location.pathname.match(/(\d+)/)?.[1]) || 1;
-        
-        // 버튼 상태 업데이트
-        function updateButtonStates() {
-            // 첫 페이지에서는 prev 버튼 비활성화 (예: 총 46페이지)
-            prevButton.disabled = currentPageNumber === 46;
-            prevButton.style.opacity = currentPageNumber === 46 ? '0.2' : '1';
-            prevButton.style.cursor = currentPageNumber === 46 ? 'default' : 'pointer';
-            
-            // 마지막 페이지에서는 next 버튼 비활성화
-            nextButton.disabled = currentPageNumber === 1;
-            nextButton.style.opacity = currentPageNumber === 1 ? '0.2' : '1';
-            nextButton.style.cursor = currentPageNumber === 1 ? 'default' : 'pointer';
+
+        // 같은 카테고리의 작업 번호 (오름차순)
+        const allWorks = Array.from({ length: TOTAL_WORKS }, (_, i) => i + 1);
+        const group = AI_WORKS.includes(currentPageNumber)
+            ? AI_WORKS.slice().sort((a, b) => a - b)
+            : allWorks.filter(n => !AI_WORKS.includes(n));
+        const index = group.indexOf(currentPageNumber);
+        const newer = index >= 0 && index < group.length - 1 ? group[index + 1] : null; // PREV: 더 최신 작업
+        const older = index > 0 ? group[index - 1] : null;                              // NEXT: 더 이전 작업
+
+        function setState(button, target) {
+            button.disabled = !target;
+            button.style.opacity = target ? '1' : '0.2';
+            button.style.cursor = target ? 'pointer' : 'default';
         }
+        setState(prevButton, newer);
+        setState(nextButton, older);
 
-        // 초기 버튼 상태 설정
-        updateButtonStates();
-
-        // next 버튼 클릭 이벤트
         nextButton.addEventListener('click', () => {
-            if (currentPageNumber > 1) {
-                window.location.href = `${currentPageNumber - 1}.html`;
-            }
+            if (older) window.location.href = `${older}.html`;
         });
-
-        // prev 버튼 클릭 이벤트
         prevButton.addEventListener('click', () => {
-            if (currentPageNumber < 46) {
-                window.location.href = `${currentPageNumber + 1}.html`;
-            }
+            if (newer) window.location.href = `${newer}.html`;
         });
     }
 });

@@ -58,3 +58,21 @@
     width: 160px;
   }
 }/*# sourceMappingURL=contact-m.css.map */
+
+/* 메뉴 4개가 한 줄로, 휴대폰에서는 시계와 겹치지 않게 */
+.menu a {
+  white-space: nowrap;
+}
+@media only screen and (max-width: 480px) {
+  .gnb-right {
+    display: none;
+  }
+}
+@media only screen and (max-width: 359px) {
+  .menu {
+    gap: 8px;
+  }
+  .menu a {
+    font-size: 14px;
+  }
+}

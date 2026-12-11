@@ -142,3 +142,22 @@
     width: 160px;
   }
 }/*# sourceMappingURL=roundot-m.css.map */
+
+/* 메뉴 4개(ABOUT / AI WORKS / WORKS / CONTACT)가 좁은 화면에서도 한 줄로 */
+.menu a {
+  white-space: nowrap;
+}
+@media only screen and (max-width: 359px) {
+  .menu {
+    gap: 8px;
+  }
+  .menu a {
+    font-size: 14px;
+  }
+}
+/* 휴대폰 화면에서는 메뉴와 겹치지 않게 시계 숨기기 (상세 페이지와 같게) */
+@media only screen and (max-width: 480px) {
+  .gnb-right {
+    display: none;
+  }
+}
