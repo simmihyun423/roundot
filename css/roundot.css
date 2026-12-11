@@ -587,3 +587,9 @@ h5 {
   justify-content: flex-end;
   width: 336px;
 }/*# sourceMappingURL=roundot.css.map */
+
+/* ===== 숨긴 작업 =====
+   목록(WORKS, 메인, 상세 페이지 하단)에서 카드를 숨깁니다.
+   다시 보이게 하려면 해당 줄을 지우고, script.js의 HIDDEN_WORKS에서도 번호를 지우세요.
+   상세 페이지 파일(works/번호.html)은 지우지 않았기 때문에 그대로 남아 있습니다. */
+.project-item[href$="works/35.html"] { display: none; } /* Jung Key - 빠져버렸어 (Feat. 수안 of 퍼플키스) MV */

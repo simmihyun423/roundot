@@ -73,6 +73,8 @@ document.addEventListener('DOMContentLoaded', function() {
 // 새 작업을 올리면 TOTAL_WORKS를 늘리고, AI 작업이면 AI_WORKS에 번호를 추가하세요.
 const TOTAL_WORKS = 46;
 const AI_WORKS = [40, 41, 42, 43, 44, 45, 46];
+// 숨긴 작업: 목록과 PREV/NEXT에서 빠집니다. 다시 보이게 하려면 번호를 지우고, css/roundot.css의 '숨긴 작업'에서도 지우세요.
+const HIDDEN_WORKS = [35]; // 35: Jung Key - 빠져버렸어 (Feat. 수안 of 퍼플키스) MV
 
 document.addEventListener('DOMContentLoaded', function() {
     const prevButton = document.getElementById('prev-button-text');
@@ -84,9 +86,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // 같은 카테고리의 작업 번호 (오름차순)
         const allWorks = Array.from({ length: TOTAL_WORKS }, (_, i) => i + 1);
-        const group = AI_WORKS.includes(currentPageNumber)
+        const group = (AI_WORKS.includes(currentPageNumber)
             ? AI_WORKS.slice().sort((a, b) => a - b)
-            : allWorks.filter(n => !AI_WORKS.includes(n));
+            : allWorks.filter(n => !AI_WORKS.includes(n)))
+            .filter(n => !HIDDEN_WORKS.includes(n) || n === currentPageNumber);
         const index = group.indexOf(currentPageNumber);
         const newer = index >= 0 && index < group.length - 1 ? group[index + 1] : null; // PREV: 더 최신 작업
         const older = index > 0 ? group[index - 1] : null;                              // NEXT: 더 이전 작업
